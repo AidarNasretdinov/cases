@@ -448,7 +448,8 @@
 
   .footer-logo { display: flex; align-items: center; gap: 8px; }
 
-  .footer-note { font-size: 13px; color: var(--muted); }
+  .footer-meta { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .footer-note, .footer-legal { font-size: 13px; color: var(--muted); }
 
 
   .hidden { display: none !important; }
@@ -703,13 +704,15 @@
     }
 
     footer {
-      margin: 0 calc(50% - var(--half-vw, 50vw));
+      /* 1px overlap hides the anti-aliased seam where the two dark blocks meet on a fractional pixel */
+      margin: -1px calc(50% - var(--half-vw, 50vw)) 0;
       padding: 0 calc(var(--half-vw, 50vw) - 50%) 40px;
       background: var(--text);
       align-items: stretch; gap: 24px; text-align: left;
     }
     footer .logo-img { width: 100%; height: auto; }
-    .footer-note { font-size: 14px; color: rgba(255,255,255,0.7); }
+    .footer-meta { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 24px; }
+    .footer-note, .footer-legal { font-size: 14px; color: rgba(255,255,255,0.7); }
   }
 
   @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
@@ -1183,7 +1186,10 @@
     <div class="footer-logo">
       <img src="logo.png" class="logo-img" alt="Level Up">
     </div>
-    <div class="footer-note" data-i18n="footer_note">AI Automation for Small Business · 2026</div>
+    <div class="footer-meta">
+      <div class="footer-note" data-i18n="footer_note">AI Automation for Small Business · 2026</div>
+      <div class="footer-legal">Aidar Nasretdinov · IČO: 17718520</div>
+    </div>
   </footer>
 
 </div>
@@ -1254,7 +1260,7 @@ document.addEventListener('DOMContentLoaded', function() {
       ['.clients-head', '[data-clients]'],
       ['.cases-title', '.filters'],
       ['.cta-title', '.cta-sub', '.cta-buttons', '.cta-note'],
-      ['footer .footer-logo', '.footer-note']
+      ['footer .footer-logo', '.footer-meta']
     ];
     var revealIO = new IntersectionObserver(function(entries) {
       entries.forEach(function(e) {
